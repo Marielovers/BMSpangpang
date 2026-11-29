@@ -1,0 +1,15 @@
+import {CONFIG as C} from './config.js';
+import {VOICE_ENVELOPES,ENVELOPE_STEP} from './voice-envelopes.js';
+export function sampleVoice(path,time){const e=VOICE_ENVELOPES[path];if(!e||!Number.isFinite(time)||time<0)return 0;const t=time/ENVELOPE_STEP,i=Math.floor(t);if(i>=e.length)return 0;return e[i]+((e[i+1]??0)-e[i])*(t-i);}
+const url=path=>`${import.meta.env.BASE_URL}audio/${encodeURIComponent(path)}`;
+export class AudioManager {
+ constructor(){this.enabled=C.audio.enabled;this.bgmEnabled=C.audio.bgmEnabled;this.bgmVolume=C.audio.bgmVolume;this.bgm=null;this.voices=new Map();this.effects=new Set();this.last=new WeakMap();this.voicePaths=new WeakMap();this.unlocked=false;}
+ unlock(){this.unlocked=true;if(!this.bgmEnabled||!C.audio.bgm||this.bgmVolume===0)return;if(!this.bgm){this.bgm=new Audio(url(C.audio.bgm));this.bgm.loop=true;this.bgm.volume=this.bgmVolume;}if(this.bgm.paused)this.bgm.play().catch(()=>{});}
+ play({actor,type,priority=false}){if(!this.enabled)return;const pool=C.audio.voices[actor.char]?.[type];if(!pool?.length)return;const current=this.voices.get(actor);if(current&&!current.paused&&!current.ended&&!priority)return;if(current)current.pause();const last=this.last.get(actor);const choices=pool.length>1?pool.filter(x=>x!==last):pool;const path=choices[Math.floor(Math.random()*choices.length)];this.last.set(actor,path);const sound=new Audio(url(path));sound.volume=C.audio.volume;this.voices.set(actor,sound);this.voicePaths.set(sound,path);const cleanup=()=>{if(this.voices.get(actor)===sound)this.voices.delete(actor);};sound.addEventListener('ended',cleanup,{once:true});sound.play().catch(cleanup);}
+ playEffect(type){if(!this.enabled)return;const pool=C.audio.effects[type];if(!pool?.length)return;while(this.effects.size>=Math.max(1,C.audio.effectMaxPolyphony)){const oldest=this.effects.values().next().value;oldest.pause();this.effects.delete(oldest);}const sound=new Audio(url(pool[Math.floor(Math.random()*pool.length)]));sound.volume=C.audio.effectVolume;this.effects.add(sound);const cleanup=()=>this.effects.delete(sound);sound.addEventListener('ended',cleanup,{once:true});sound.addEventListener('error',cleanup,{once:true});sound.play().catch(cleanup);}
+ mouthLevel(actor){const sound=this.voices.get(actor);if(!sound||sound.paused||sound.ended||sound.readyState<2)return null;return sampleVoice(this.voicePaths.get(sound),sound.currentTime);}
+ sync(visibleActors){for(const [actor,sound] of this.voices)if(!visibleActors.has(actor)){sound.pause();this.voices.delete(actor);}}
+ toggle(enabled){this.enabled=enabled;if(!enabled){for(const sound of this.voices.values())sound.pause();this.voices.clear();for(const sound of this.effects)sound.pause();this.effects.clear();}}
+ toggleBgm(enabled){this.bgmEnabled=enabled;if(!enabled)this.bgm?.pause();else this.unlock();}
+ setBgmVolume(value){this.bgmVolume=Math.max(0,Math.min(1,value));if(this.bgm)this.bgm.volume=this.bgmVolume;if(this.bgmVolume===0)this.bgm?.pause();else if(this.bgmEnabled)this.unlock();}
+}

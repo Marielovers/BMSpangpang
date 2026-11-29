@@ -1,0 +1,971 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "sidesetA3",
+			"GroupId": "ParamGroup",
+			"Name": "sidesetA"
+		},
+		{
+			"Id": "sidesetB3",
+			"GroupId": "ParamGroup",
+			"Name": "sidesetB"
+		},
+		{
+			"Id": "sidesetC3",
+			"GroupId": "ParamGroup",
+			"Name": "sidesetC"
+		},
+		{
+			"Id": "ParamAngleX3",
+			"GroupId": "ParamGroup",
+			"Name": "각도 X"
+		},
+		{
+			"Id": "ParamAngleY3",
+			"GroupId": "ParamGroup",
+			"Name": "각도 Y"
+		},
+		{
+			"Id": "ParamAngleZ3",
+			"GroupId": "ParamGroup",
+			"Name": "각도 Z"
+		},
+		{
+			"Id": "ParamEyeROpen3",
+			"GroupId": "ParamGroup",
+			"Name": "오른쪽 눈 깜빡임"
+		},
+		{
+			"Id": "ParamEyeRSmile3",
+			"GroupId": "ParamGroup",
+			"Name": "오른쪽 눈 미소"
+		},
+		{
+			"Id": "ParamEyeBallX3",
+			"GroupId": "ParamGroup",
+			"Name": "눈 X"
+		},
+		{
+			"Id": "ParamEyeBallY3",
+			"GroupId": "ParamGroup",
+			"Name": "눈 Y"
+		},
+		{
+			"Id": "ParamBrowRY3",
+			"GroupId": "ParamGroup",
+			"Name": "오른쪽 눈썹 위아래로"
+		},
+		{
+			"Id": "ParamBrowRAngle3",
+			"GroupId": "ParamGroup",
+			"Name": "오른쪽 눈썹 각도"
+		},
+		{
+			"Id": "ParamBrowRForm3",
+			"GroupId": "ParamGroup",
+			"Name": "오른쪽 눈썹 변형"
+		},
+		{
+			"Id": "ParamMouthForm3",
+			"GroupId": "ParamGroup",
+			"Name": "입 변형"
+		},
+		{
+			"Id": "ParamMouthOpenY3",
+			"GroupId": "ParamGroup",
+			"Name": "입 여닫기"
+		},
+		{
+			"Id": "ParamBreath3",
+			"GroupId": "ParamGroup",
+			"Name": "호흡"
+		},
+		{
+			"Id": "shy3",
+			"GroupId": "ParamGroup",
+			"Name": "shy"
+		},
+		{
+			"Id": "damage3",
+			"GroupId": "ParamGroup",
+			"Name": "damage"
+		},
+		{
+			"Id": "tear3",
+			"GroupId": "ParamGroup",
+			"Name": "tear"
+		},
+		{
+			"Id": "surprise3",
+			"GroupId": "ParamGroup",
+			"Name": "surprise"
+		},
+		{
+			"Id": "rain3",
+			"GroupId": "ParamGroup",
+			"Name": "rain"
+		},
+		{
+			"Id": "var11",
+			"GroupId": "ParamGroup",
+			"Name": "var11"
+		},
+		{
+			"Id": "var12",
+			"GroupId": "ParamGroup",
+			"Name": "var12"
+		},
+		{
+			"Id": "var13",
+			"GroupId": "ParamGroup",
+			"Name": "var13"
+		},
+		{
+			"Id": "var14X",
+			"GroupId": "ParamGroup",
+			"Name": "var14X"
+		},
+		{
+			"Id": "var14Y",
+			"GroupId": "ParamGroup",
+			"Name": "var14Y"
+		},
+		{
+			"Id": "topwave",
+			"GroupId": "ParamGroup",
+			"Name": "topwave"
+		},
+		{
+			"Id": "leftx1",
+			"GroupId": "ParamGroup",
+			"Name": "leftx1"
+		},
+		{
+			"Id": "leftx2",
+			"GroupId": "ParamGroup",
+			"Name": "leftx2"
+		},
+		{
+			"Id": "rightX1",
+			"GroupId": "ParamGroup",
+			"Name": "rightX1"
+		},
+		{
+			"Id": "rightX2",
+			"GroupId": "ParamGroup",
+			"Name": "rightX2"
+		},
+		{
+			"Id": "leftxno",
+			"GroupId": "ParamGroup",
+			"Name": "leftxno"
+		},
+		{
+			"Id": "rightxno",
+			"GroupId": "ParamGroup",
+			"Name": "rightxno"
+		},
+		{
+			"Id": "frontsidehairX1",
+			"GroupId": "ParamGroup",
+			"Name": "frontsidehairX1"
+		},
+		{
+			"Id": "frontsidehairX2",
+			"GroupId": "ParamGroup",
+			"Name": "frontsidehairX2"
+		},
+		{
+			"Id": "frontsidehairY",
+			"GroupId": "ParamGroup",
+			"Name": "frontsidehairY"
+		},
+		{
+			"Id": "ahoge3X1",
+			"GroupId": "ParamGroup",
+			"Name": "ahoge3X1"
+		},
+		{
+			"Id": "ahoge3Y",
+			"GroupId": "ParamGroup",
+			"Name": "ahoge3Y"
+		},
+		{
+			"Id": "backhairX1",
+			"GroupId": "ParamGroup",
+			"Name": "backhairX1"
+		},
+		{
+			"Id": "backhairX2",
+			"GroupId": "ParamGroup",
+			"Name": "backhairX2"
+		},
+		{
+			"Id": "backhairY",
+			"GroupId": "ParamGroup",
+			"Name": "backhairY"
+		},
+		{
+			"Id": "sidesetA2",
+			"GroupId": "ParamGroup2",
+			"Name": "sidesetA"
+		},
+		{
+			"Id": "sidesetB2",
+			"GroupId": "ParamGroup2",
+			"Name": "sidesetB"
+		},
+		{
+			"Id": "sidesetC2",
+			"GroupId": "ParamGroup2",
+			"Name": "sidesetC"
+		},
+		{
+			"Id": "ParamAngleX2",
+			"GroupId": "ParamGroup2",
+			"Name": "각도 X"
+		},
+		{
+			"Id": "ParamAngleY2",
+			"GroupId": "ParamGroup2",
+			"Name": "각도 Y"
+		},
+		{
+			"Id": "ParamAngleZ2",
+			"GroupId": "ParamGroup2",
+			"Name": "각도 Z"
+		},
+		{
+			"Id": "ParamEyeLOpen2",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 눈 깜빡임"
+		},
+		{
+			"Id": "ParamEyeLSmile2",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 눈 미소"
+		},
+		{
+			"Id": "ParamEyeROpen2",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 눈 깜빡임"
+		},
+		{
+			"Id": "ParamEyeRSmile2",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 눈 미소"
+		},
+		{
+			"Id": "ParamEyeBallX2",
+			"GroupId": "ParamGroup2",
+			"Name": "눈 X"
+		},
+		{
+			"Id": "ParamEyeBallY2",
+			"GroupId": "ParamGroup2",
+			"Name": "눈 Y"
+		},
+		{
+			"Id": "ParamBrowLY2",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 눈썹 위아래로"
+		},
+		{
+			"Id": "ParamBrowRY2",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 눈썹 위아래로"
+		},
+		{
+			"Id": "ParamBrowLAngle2",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 눈썹 각도"
+		},
+		{
+			"Id": "ParamBrowRAngle2",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 눈썹 각도"
+		},
+		{
+			"Id": "ParamBrowLForm2",
+			"GroupId": "ParamGroup2",
+			"Name": "왼쪽 눈썹 변형"
+		},
+		{
+			"Id": "ParamBrowRForm2",
+			"GroupId": "ParamGroup2",
+			"Name": "오른쪽 눈썹 변형"
+		},
+		{
+			"Id": "ParamMouthForm2",
+			"GroupId": "ParamGroup2",
+			"Name": "입 변형"
+		},
+		{
+			"Id": "ParamMouthOpenY2",
+			"GroupId": "ParamGroup2",
+			"Name": "입 여닫기"
+		},
+		{
+			"Id": "ParamBreath2",
+			"GroupId": "ParamGroup2",
+			"Name": "호흡"
+		},
+		{
+			"Id": "shy2",
+			"GroupId": "ParamGroup2",
+			"Name": "shy"
+		},
+		{
+			"Id": "damage2",
+			"GroupId": "ParamGroup2",
+			"Name": "damage"
+		},
+		{
+			"Id": "tear2",
+			"GroupId": "ParamGroup2",
+			"Name": "tear"
+		},
+		{
+			"Id": "surprise2",
+			"GroupId": "ParamGroup2",
+			"Name": "surprise"
+		},
+		{
+			"Id": "rain2",
+			"GroupId": "ParamGroup2",
+			"Name": "rain"
+		},
+		{
+			"Id": "var4",
+			"GroupId": "ParamGroup2",
+			"Name": "var4"
+		},
+		{
+			"Id": "var5",
+			"GroupId": "ParamGroup2",
+			"Name": "var5"
+		},
+		{
+			"Id": "var6X",
+			"GroupId": "ParamGroup2",
+			"Name": "var6X"
+		},
+		{
+			"Id": "var6Y",
+			"GroupId": "ParamGroup2",
+			"Name": "var6Y"
+		},
+		{
+			"Id": "var7X",
+			"GroupId": "ParamGroup2",
+			"Name": "var7X"
+		},
+		{
+			"Id": "var7Y",
+			"GroupId": "ParamGroup2",
+			"Name": "var7Y"
+		},
+		{
+			"Id": "var8X",
+			"GroupId": "ParamGroup2",
+			"Name": "var8X"
+		},
+		{
+			"Id": "var8Y",
+			"GroupId": "ParamGroup2",
+			"Name": "var8Y"
+		},
+		{
+			"Id": "var9",
+			"GroupId": "ParamGroup2",
+			"Name": "var9"
+		},
+		{
+			"Id": "var10",
+			"GroupId": "ParamGroup2",
+			"Name": "var10"
+		},
+		{
+			"Id": "ahoge2X",
+			"GroupId": "ParamGroup2",
+			"Name": "ahoge2X"
+		},
+		{
+			"Id": "ahoge2Y",
+			"GroupId": "ParamGroup2",
+			"Name": "ahoge2Y"
+		},
+		{
+			"Id": "lefthair2X1",
+			"GroupId": "ParamGroup2",
+			"Name": "lefthair2X1"
+		},
+		{
+			"Id": "lefthair2X2",
+			"GroupId": "ParamGroup2",
+			"Name": "lefthair2X2"
+		},
+		{
+			"Id": "lefthair2Y",
+			"GroupId": "ParamGroup2",
+			"Name": "lefthair2Y"
+		},
+		{
+			"Id": "righthair2X1",
+			"GroupId": "ParamGroup2",
+			"Name": "righthair2X1"
+		},
+		{
+			"Id": "righthair2X2",
+			"GroupId": "ParamGroup2",
+			"Name": "righthair2X2"
+		},
+		{
+			"Id": "righthair2Y",
+			"GroupId": "ParamGroup2",
+			"Name": "righthair2Y"
+		},
+		{
+			"Id": "fronthair2X1",
+			"GroupId": "ParamGroup2",
+			"Name": "fronthair2X1"
+		},
+		{
+			"Id": "fronthair2X2",
+			"GroupId": "ParamGroup2",
+			"Name": "fronthair2X2"
+		},
+		{
+			"Id": "fronthair2Y",
+			"GroupId": "ParamGroup2",
+			"Name": "fronthair2Y"
+		},
+		{
+			"Id": "bottomwave",
+			"GroupId": "ParamGroup2",
+			"Name": "bottomwave"
+		},
+		{
+			"Id": "leftthigh1",
+			"GroupId": "ParamGroup2",
+			"Name": "leftthigh1"
+		},
+		{
+			"Id": "leftthigh2",
+			"GroupId": "ParamGroup2",
+			"Name": "leftthigh2"
+		},
+		{
+			"Id": "rightthigh1",
+			"GroupId": "ParamGroup2",
+			"Name": "rightthigh1"
+		},
+		{
+			"Id": "rightthigh2",
+			"GroupId": "ParamGroup2",
+			"Name": "rightthigh2"
+		},
+		{
+			"Id": "sidesetA",
+			"GroupId": "ParamGroup3",
+			"Name": "sidesetA"
+		},
+		{
+			"Id": "sidesetB",
+			"GroupId": "ParamGroup3",
+			"Name": "sidesetB"
+		},
+		{
+			"Id": "sidesetC",
+			"GroupId": "ParamGroup3",
+			"Name": "sidesetC"
+		},
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "ParamGroup3",
+			"Name": "각도 X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "ParamGroup3",
+			"Name": "각도 Y"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "ParamGroup3",
+			"Name": "각도 Z"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "ParamGroup3",
+			"Name": "왼쪽 눈 깜빡임"
+		},
+		{
+			"Id": "ParamEyeLSmile",
+			"GroupId": "ParamGroup3",
+			"Name": "왼쪽 눈 미소"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "ParamGroup3",
+			"Name": "오른쪽 눈 깜빡임"
+		},
+		{
+			"Id": "ParamEyeRSmile",
+			"GroupId": "ParamGroup3",
+			"Name": "오른쪽 눈 미소"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "ParamGroup3",
+			"Name": "눈 X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "ParamGroup3",
+			"Name": "눈 Y"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "ParamGroup3",
+			"Name": "왼쪽 눈썹 위아래로"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "ParamGroup3",
+			"Name": "오른쪽 눈썹 위아래로"
+		},
+		{
+			"Id": "ParamBrowLAngle",
+			"GroupId": "ParamGroup3",
+			"Name": "왼쪽 눈썹 각도"
+		},
+		{
+			"Id": "ParamBrowRAngle",
+			"GroupId": "ParamGroup3",
+			"Name": "오른쪽 눈썹 각도"
+		},
+		{
+			"Id": "ParamBrowLForm",
+			"GroupId": "ParamGroup3",
+			"Name": "왼쪽 눈썹 변형"
+		},
+		{
+			"Id": "ParamBrowRForm",
+			"GroupId": "ParamGroup3",
+			"Name": "오른쪽 눈썹 변형"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "ParamGroup3",
+			"Name": "입 변형"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "ParamGroup3",
+			"Name": "입 여닫기"
+		},
+		{
+			"Id": "ParamBodyAngleX",
+			"GroupId": "ParamGroup3",
+			"Name": "몸의 회전 X"
+		},
+		{
+			"Id": "ParamBodyAngleY",
+			"GroupId": "ParamGroup3",
+			"Name": "몸의 회전 Y"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "ParamGroup3",
+			"Name": "몸의 회전 Z"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "ParamGroup3",
+			"Name": "호흡"
+		},
+		{
+			"Id": "shy",
+			"GroupId": "ParamGroup3",
+			"Name": "shy"
+		},
+		{
+			"Id": "damage",
+			"GroupId": "ParamGroup3",
+			"Name": "damage"
+		},
+		{
+			"Id": "tear",
+			"GroupId": "ParamGroup3",
+			"Name": "tear"
+		},
+		{
+			"Id": "surprise",
+			"GroupId": "ParamGroup3",
+			"Name": "surprise"
+		},
+		{
+			"Id": "rain",
+			"GroupId": "ParamGroup3",
+			"Name": "rain"
+		},
+		{
+			"Id": "var1",
+			"GroupId": "ParamGroup3",
+			"Name": "var1"
+		},
+		{
+			"Id": "sidebolX",
+			"GroupId": "ParamGroup3",
+			"Name": "sidebolX"
+		},
+		{
+			"Id": "sidebolY",
+			"GroupId": "ParamGroup3",
+			"Name": "sidebolY"
+		},
+		{
+			"Id": "var2",
+			"GroupId": "ParamGroup3",
+			"Name": "var2"
+		},
+		{
+			"Id": "var3X",
+			"GroupId": "ParamGroup3",
+			"Name": "var3X"
+		},
+		{
+			"Id": "var3Y",
+			"GroupId": "ParamGroup3",
+			"Name": "var3Y"
+		},
+		{
+			"Id": "sidewave",
+			"GroupId": "ParamGroup3",
+			"Name": "sidewave"
+		},
+		{
+			"Id": "attackbounce",
+			"GroupId": "ParamGroup3",
+			"Name": "attackbounce"
+		},
+		{
+			"Id": "ahogeX",
+			"GroupId": "ParamGroup3",
+			"Name": "ahogeX"
+		},
+		{
+			"Id": "ahogeY",
+			"GroupId": "ParamGroup3",
+			"Name": "ahogeY"
+		},
+		{
+			"Id": "lefthair1X1",
+			"GroupId": "ParamGroup3",
+			"Name": "lefthair1X1"
+		},
+		{
+			"Id": "lefthair1X2",
+			"GroupId": "ParamGroup3",
+			"Name": "lefthair1X2"
+		},
+		{
+			"Id": "lefthair1Y",
+			"GroupId": "ParamGroup3",
+			"Name": "lefthair1Y"
+		},
+		{
+			"Id": "righthair1X1",
+			"GroupId": "ParamGroup3",
+			"Name": "righthair1X1"
+		},
+		{
+			"Id": "righthair1X2",
+			"GroupId": "ParamGroup3",
+			"Name": "righthair1X2"
+		},
+		{
+			"Id": "righthair1Y",
+			"GroupId": "ParamGroup3",
+			"Name": "righthair1Y"
+		},
+		{
+			"Id": "fronthair1X1",
+			"GroupId": "ParamGroup3",
+			"Name": "fronthair1X1"
+		},
+		{
+			"Id": "fronthair1X2",
+			"GroupId": "ParamGroup3",
+			"Name": "fronthair1X2"
+		},
+		{
+			"Id": "fronthair1Y",
+			"GroupId": "ParamGroup3",
+			"Name": "fronthair1Y"
+		},
+		{
+			"Id": "backhair1X1",
+			"GroupId": "ParamGroup3",
+			"Name": "backhair1X1"
+		},
+		{
+			"Id": "backhair1X2",
+			"GroupId": "ParamGroup3",
+			"Name": "backhair1X2"
+		},
+		{
+			"Id": "backhair1Y",
+			"GroupId": "ParamGroup3",
+			"Name": "backhair1Y"
+		},
+		{
+			"Id": "top",
+			"GroupId": "",
+			"Name": "top"
+		},
+		{
+			"Id": "bottom",
+			"GroupId": "",
+			"Name": "bottom"
+		},
+		{
+			"Id": "side",
+			"GroupId": "",
+			"Name": "side"
+		}
+	],
+	"ParameterGroups": [
+		{
+			"Id": "ParamGroup",
+			"GroupId": "",
+			"Name": "Top"
+		},
+		{
+			"Id": "ParamGroup2",
+			"GroupId": "",
+			"Name": "Bottom"
+		},
+		{
+			"Id": "ParamGroup3",
+			"GroupId": "",
+			"Name": "Side"
+		}
+	],
+	"Parts": [
+		{
+			"Id": "Part19",
+			"Name": "bot하반신"
+		},
+		{
+			"Id": "Part53",
+			"Name": "top"
+		},
+		{
+			"Id": "Part20",
+			"Name": "side"
+		},
+		{
+			"Id": "Part39",
+			"Name": "bot상반신"
+		},
+		{
+			"Id": "Part34",
+			"Name": "bot체인"
+		},
+		{
+			"Id": "Part37",
+			"Name": "bot팬티"
+		},
+		{
+			"Id": "Part38",
+			"Name": "bot무릎자국"
+		},
+		{
+			"Id": "Part36",
+			"Name": "bot다리"
+		},
+		{
+			"Id": "Part33",
+			"Name": "bot허벅지"
+		},
+		{
+			"Id": "Part35",
+			"Name": "bot무릎"
+		},
+		{
+			"Id": "Part49",
+			"Name": "top치마밖"
+		},
+		{
+			"Id": "Part52",
+			"Name": "top팬티"
+		},
+		{
+			"Id": "Part51",
+			"Name": "top다리"
+		},
+		{
+			"Id": "Part50",
+			"Name": "top치마안"
+		},
+		{
+			"Id": "Part48",
+			"Name": "top몸"
+		},
+		{
+			"Id": "Part47",
+			"Name": "top입"
+		},
+		{
+			"Id": "Part46",
+			"Name": "top눈"
+		},
+		{
+			"Id": "Part45",
+			"Name": "top해골"
+		},
+		{
+			"Id": "Part44",
+			"Name": "top빛"
+		},
+		{
+			"Id": "Part40",
+			"Name": "top아호게"
+		},
+		{
+			"Id": "Part43",
+			"Name": "top앞머리"
+		},
+		{
+			"Id": "Part42",
+			"Name": "top뒷머리"
+		},
+		{
+			"Id": "Part41",
+			"Name": "top얼굴"
+		},
+		{
+			"Id": "Part15",
+			"Name": "side스켈레톤"
+		},
+		{
+			"Id": "Part16",
+			"Name": "side눈"
+		},
+		{
+			"Id": "Part17",
+			"Name": "side입"
+		},
+		{
+			"Id": "Part13",
+			"Name": "side아호게"
+		},
+		{
+			"Id": "Part9",
+			"Name": "side빛"
+		},
+		{
+			"Id": "Part12",
+			"Name": "side앞머리"
+		},
+		{
+			"Id": "Part10",
+			"Name": "side오른머리"
+		},
+		{
+			"Id": "Part18",
+			"Name": "side얼굴"
+		},
+		{
+			"Id": "Part11",
+			"Name": "side왼머리"
+		},
+		{
+			"Id": "Part8",
+			"Name": "side치마"
+		},
+		{
+			"Id": "Part7",
+			"Name": "side팔"
+		},
+		{
+			"Id": "Part6",
+			"Name": "side몸"
+		},
+		{
+			"Id": "Part14",
+			"Name": "side체인"
+		},
+		{
+			"Id": "Part5",
+			"Name": "side무릎"
+		},
+		{
+			"Id": "Part4",
+			"Name": "side다리"
+		},
+		{
+			"Id": "Part3",
+			"Name": "side허벅지"
+		},
+		{
+			"Id": "Part2",
+			"Name": "side속치마"
+		},
+		{
+			"Id": "Part",
+			"Name": "side뒷머리"
+		},
+		{
+			"Id": "Part32",
+			"Name": "bot 치마"
+		},
+		{
+			"Id": "Part29",
+			"Name": "bot눈"
+		},
+		{
+			"Id": "Part31",
+			"Name": "bot입"
+		},
+		{
+			"Id": "Part27",
+			"Name": "bot해골"
+		},
+		{
+			"Id": "Part25",
+			"Name": "bot빛"
+		},
+		{
+			"Id": "Part30",
+			"Name": "bot아호게"
+		},
+		{
+			"Id": "Part23",
+			"Name": "bot앞머리"
+		},
+		{
+			"Id": "Part26",
+			"Name": "bot오른머리"
+		},
+		{
+			"Id": "Part22",
+			"Name": "bot얼굴"
+		},
+		{
+			"Id": "Part28",
+			"Name": "bot몸"
+		},
+		{
+			"Id": "Part24",
+			"Name": "bot왼머리"
+		},
+		{
+			"Id": "Part21",
+			"Name": "bot뒷머리"
+		}
+	]
+}
