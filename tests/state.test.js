@@ -22,7 +22,7 @@ test('new surprise retriggers during recovery',()=>{const g=new Game();g.begin('
 test('surprise recovery follows actor on swap',()=>{const g=new Game();g.begin('HitArea13',0,0,100,100);advance(g,.69);g.swap('top','side');assert.ok(g.actors.side.surpriseRecovery);advance(g,1);assert.equal(g.actors.side.surprise,0);});
 
 test('anger reduces victim laughter and increases visible witnesses only',()=>{
- const g=new Game();g.actors.top.smile=.5;g.visible('side',false);g.begin('HitArea13',0,0,100,100);assert.equal(g.actors.top.smile,.20);assert.equal(g.actors.bottom.smile,.20);assert.equal(g.actors.side.smile,0);assert.deepEqual(g.drainVoices().map(e=>e.type),['Anger']);g.begin('HitArea13',0,0,100,100);assert.equal(g.actors.bottom.smile,.20);assert.equal(g.actors.top.smile,0);assert.equal(g.drainVoices().length,0);
+ const g=new Game();g.actors.top.smile=.5;g.visible('side',false);g.begin('HitArea13',0,0,100,100);assert.equal(g.actors.top.smile,.20);assert.equal(g.actors.bottom.smile,.20);assert.equal(g.actors.side.smile,0);assert.deepEqual(g.drainVoices().map(e=>e.type),['Anger']);g.begin('HitArea13',0,0,100,100);assert.equal(g.actors.bottom.smile,.20);assert.ok(Math.abs(g.actors.top.smile+.1)<1e-9);assert.equal(g.drainVoices().length,0);
 });
 test('pleasure requires consecutive other anger and resets on own anger',()=>{
  const g=new Game(),saved=Math.random;try{Math.random=()=>0;for(let i=0;i<2;i++){g.begin('HitArea13',0,0,100,100);assert.ok(!g.drainVoices().some(e=>e.type==='Pleasure'));advance(g,3);}g.begin('HitArea13',0,0,100,100);const ev=g.drainVoices();assert.equal(ev.filter(e=>e.type==='Pleasure').length,2);assert.ok(ev.filter(e=>e.type==='Pleasure').every(e=>e.actor!==g.actors.top));g.begin('HitArea10',0,0,100,100);assert.equal(g.actors.bottom.otherAnger,0);}finally{Math.random=saved;}
@@ -93,4 +93,43 @@ test('eye smile cooldown follows actor through swaps and does not block other ac
  const prev=Math.random;Math.random=()=>.01;
  try{const g=new Game(),a=g.actors.top;a.smile=1;advance(g,.02);g.react('top',{surprise:true});assert.equal(a.eyeSmileCooldown,C.social.laughEyes.cooldown);g.swap('top','bottom');assert.equal(g.actors.bottom,a);g.actors.side.smile=1;advance(g,.8);assert.ok(g.actors.side.eyeSmileHold>0);assert.equal(a.eyeSmileHold,0);assert.ok(a.eyeSmileCooldown>0);
  }finally{Math.random=prev;}
+});
+
+test('var6 Anger and var7/var8 Hmm',()=>{for(const [id,type] of [['HitArea7','Anger'],['HitArea8','Hmm'],['HitArea9','Hmm']]){const g=new Game();g.begin(id,0,0,100,100);g.move(20,10);assert.equal(g.drainVoices()[0].type,type);assert.equal(g.actors.top.smile,type==='Anger'?.2:0);}});
+
+
+test('signed mood crosses zero, clamps at both ends, and maps to mouth form on all positions',()=>{
+ const g=new Game();for(const [p,suffix] of [['top','3'],['bottom','2'],['side','']]){
+  for(let i=0;i<5;i++)g.interactionVoice(p,'Anger');
+  assert.equal(g.actors[p].smile,-1);assert.equal(g.parameters()['ParamMouthForm'+suffix],-1);
+  assert.equal(g.parameters()['ParamEyeRSmile'+suffix],0);
+ }
+ const a=g.actors.top;a.smile=-.4;g.actors.bottom.voiceReady=0;g.interactionVoice('bottom','Anger');assert.ok(Math.abs(a.smile+.2)<1e-9);
+ g.swap('top','side');assert.equal(g.actors.side,a);assert.ok(Math.abs(g.parameters().ParamMouthForm+.2)<1e-9);
+ g.actors.side.smile=.95;g.actors.bottom.voiceReady=0;g.interactionVoice('bottom','Anger');assert.equal(g.actors.side.smile,1);
+});
+test('unhappy voice articulation scales gradually with signed mood on all positions',()=>{
+ const g=new Game();for(const [p,suffix] of [['top','3'],['bottom','2'],['side','']]){
+  const a=g.actors[p];g.setVoiceLevel(a,1);for(const [m,target] of [[1,1],[0,1],[-.5,.625],[-1,.25]]){a.smile=m;advance(g,1);assert.ok(Math.abs(g.parameters()['ParamMouthOpenY'+suffix]-target)<.002);assert.equal(g.parameters()['ParamMouthForm'+suffix],m);}
+  g.setVoiceLevel(a,null);advance(g,1);assert.equal(g.parameters()['ParamMouthOpenY'+suffix],0);
+ }
+});
+
+
+test('mood brows settle at signed targets for every modeled eye and follow swaps',()=>{
+ const g=new Game();for(const [p,suffix] of [['top','3'],['bottom','2'],['side','']]){
+  for(const mood of [-1,-.5,0,.5,1]){
+   g.actors[p].smile=mood;advance(g,1);const out=g.parameters();
+   for(const side of p==='top'?['R']:['L','R']){
+    const a=out['ParamBrow'+side+'Angle'+suffix], f=out['ParamBrow'+side+'Form'+suffix];
+    assert.ok(Math.abs(a-(mood<0?.85*mood:.15*mood))<.002);
+    assert.ok(Math.abs(f-(mood<0?.85*mood:.35*mood))<.002);
+   }
+  }
+ }
+ const a=g.actors.top;a.smile=-1;advance(g,1);g.swap('top','side');assert.equal(g.actors.side,a);assert.ok(g.parameters().ParamBrowRAngle<-.8);assert.ok(g.parameters().ParamBrowLAngle<-.8);
+ assert.ok(!('ParamBrowLAngle3' in g.parameters()));
+});
+test('surprise lifts brows then returns to the current mood during recovery',()=>{
+ const g=new Game();g.actors.side.smile=-.6;advance(g,1);g.begin('HitArea3',0,0,100,100);g.end();advance(g,.1);assert.ok(g.parameters().ParamBrowRY>.8);assert.ok(Math.abs(g.parameters().ParamBrowRAngle)<.01);advance(g,1.5);assert.ok(g.parameters().ParamBrowRY<.21);assert.ok(g.parameters().ParamBrowRAngle<-.7);
 });

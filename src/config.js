@@ -13,13 +13,15 @@ export const CONFIG = {
   idle:{amplitude:{x:7,y:5,z:4},minInterval:2.5,maxInterval:6.5,smoothing:1.7,interactionBlend:10,topTurnHold:0.65},
   breath:{normalPeriod:3.5,fastPeriod:1,recoverySeconds:15,clickBoost:0.13,dragBoostPerSecond:0.36,smoothing:2.5},
   face:{positiveStep:0.012,negativeStep:0.012,dragPerSecond:0.025,blinkMin:2.1,blinkMax:5.5,blinkDuration:0.19,smileBlinkFactor:0.60,cryBlinkFactor:1.65},
+  // 눈썹: 기분 -1~1에 따라 기본값(0)에서 보간. 모델 방향에 따라 부호 조절 가능.
+  brow:{happy:{y:0.15,angle:0.15,form:0.35},unhappy:{y:0.20,angle:-0.85,form:-0.85},surprise:{y:0.85,angle:0,form:0},smoothingSeconds:0.09},
   layout:{desktop:{scale:0.93,centerX:0.5,centerY:0.52},mobile:{scale:0.96,centerX:0.5,centerY:0.48},mobileBreakpoint:700,mobileMaxResolution:1.5,desktopMaxResolution:2},
   core:{local:'vendor/live2dcubismcore.min.js',official:'https://cubism.live2d.com/sdk-web/core/06/live2dcubismcore.min.js',timeout:12000},
-  social:{laughGain:0.20,laughLoss:0.30,
+  social:{laughGain:0.20,laughLoss:0.30,moodMin:-1,moodMax:1,
     laughMouth:{closedBelow:0.20,fullAbove:0.75,maxOpen:1,openSeconds:0.10,closeSeconds:0.07},
     laughEyes:{threshold:0.25,checkInterval:0.70,maxChance:0.92,minHold:0.35,maxHold:2.80,transition:0.08,cooldown:2.0},
     pleasureStreak:3,pleasureChance:0.30,voiceCooldown:2.6,dragVoiceMin:2.8,dragVoiceMax:4.0},
-  audio:{lipSync:{gain:1.25,silenceOpen:0.03,attack:0.035,release:0.055},enabled:true,volume:0.55,effectVolume:0.45,effectMaxPolyphony:6,effects:{thud:['sfx_thud.wav'],slap:['sfx_slap1.wav','sfx_slap2.wav','sfx_slap3.wav']},bgmEnabled:true,bgmVolume:0.25,bgm:'BGM_CardRoom.wav',voices:{
+  audio:{lipSync:{gain:1.25,silenceOpen:0.03,attack:0.035,release:0.055,unhappyOpenScale:0.25},enabled:true,volume:0.55,effectVolume:0.45,effectMaxPolyphony:6,effects:{thud:['sfx_thud.wav'],slap:['sfx_slap1.wav','sfx_slap2.wav','sfx_slap3.wav']},bgmEnabled:true,bgmVolume:0.25,bgm:'BGM_CardRoom.wav',voices:{
   "A": {
     "Anger": [
       "Voice_Maison_Anger1.wav",
